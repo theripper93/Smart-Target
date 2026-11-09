@@ -1,6 +1,6 @@
 function drawDefault(token, fillColor, p, aw, h, hh, w, hw, ah) {
 
-    const scale = canvas.dimensions.size / 100;
+    const scale = canvas.dimensions.uiScale;
     token.targetArrows.beginFill(fillColor, 1.0)
     .lineStyle(1 * scale, 0x000000)
     .drawPolygon([-p, hh, -p - aw, hh - ah, -p - aw, hh + ah])
@@ -12,7 +12,7 @@ function drawDefault(token, fillColor, p, aw, h, hh, w, hw, ah) {
 
 function drawCrossHairs1(token, fillColor, p, aw, h, hh, w, hw, ah) {
 let borderColor = 0x000000;
-const scale = canvas.dimensions.size / 100;
+const scale = canvas.dimensions.uiScale;
 let rw = 10 * scale; // rect width
 let rh = 30 * scale; // rect length
 let r = hh; // radius
@@ -35,7 +35,7 @@ token.targetArrows
 
 function drawCrossHairs2(token, fillColor, p, aw, h, hh, w, hw, ah) {
 let borderColor = 0x000000;
-const scale = canvas.dimensions.size / 100;
+const scale = canvas.dimensions.uiScale;
 let rw = 10 * scale; // rect width
 let rh = 50 * scale; // rect length
 let r = hh; // radius
@@ -58,22 +58,24 @@ token.targetArrows
 
 function drawBullsEye1(token, fillColor, p, aw, h, hh, w, hw, ah) {
 let borderColor = 0x000000;
-const scale = canvas.dimensions.size / 100;
+const scale = canvas.dimensions.uiScale;
+const gridScale = canvas.dimensions.size / 100;
 token.targetArrows
     .beginFill(borderColor, 0).lineStyle(6 * scale, borderColor).drawCircle(hw, hh, hh).endFill()
     .beginFill(fillColor, 0).lineStyle(4 * scale, fillColor).drawCircle(hw, hh, hh).endFill() // stop here for outer ring
-    .beginFill(borderColor, 0).lineStyle(6 * scale, borderColor).drawCircle(hw, hh, hh - 40).endFill()
-    .beginFill(fillColor, 0).lineStyle(4 * scale, fillColor).drawCircle(hw, hh, hh - 40).endFill();
+    .beginFill(borderColor, 0).lineStyle(6 * scale, borderColor).drawCircle(hw, hh, hh - 40 * gridScale).endFill()
+    .beginFill(fillColor, 0).lineStyle(4 * scale, fillColor).drawCircle(hw, hh, hh - 40 * gridScale).endFill();
 }
 
 function drawBullsEye2(token, fillColor, p, aw, h, hh, w, hw, ah) {
 let borderColor = 0x000000;
-const scale = canvas.dimensions.size / 100;
+const scale = canvas.dimensions.uiScale;
+const gridScale = canvas.dimensions.size / 100;
 token.targetArrows
     .beginFill(borderColor, 0).lineStyle(6 * scale, borderColor).drawCircle(hw, hh, hh).endFill()
     .beginFill(fillColor, 0).lineStyle(4 * scale, fillColor).drawCircle(hw, hh, hh).endFill() // stop here for outer ring
-    .beginFill(borderColor, 0).lineStyle(6 * scale, borderColor).drawCircle(hw, hh, hh - 20).endFill()
-    .beginFill(fillColor, 0).lineStyle(4 * scale, fillColor).drawCircle(hw, hh, hh - 20).endFill()
+    .beginFill(borderColor, 0).lineStyle(6 * scale, borderColor).drawCircle(hw, hh, hh - 20 * gridScale).endFill()
+    .beginFill(fillColor, 0).lineStyle(4 * scale, fillColor).drawCircle(hw, hh, hh - 20 * gridScale).endFill()
     .beginFill(fillColor, 1).lineStyle(8 * scale, fillColor).drawCircle(hw, hh, 2 * scale).endFill();
 
 }
@@ -84,7 +86,7 @@ let size = token.w;
 if (size > token.h) {
   size = token.h;
 }
-const scale = canvas.dimensions.size / 100;
+const scale = canvas.dimensions.uiScale;
 const padding = size / 8;
 const stroke = size / 16;
 const vmid = token.h / 2;

@@ -117,10 +117,11 @@ class SmartTarget {
     const width = token.w;
     const height = token.h;
     const position = game.settings.get(SMARTTARGET_MODULE_NAME, "pipPosition");
+    const s = canvas.dimensions.uiScale;
     const circleR =
-      game.settings.get(SMARTTARGET_MODULE_NAME, "pipScale") || 12;
+      (game.settings.get(SMARTTARGET_MODULE_NAME, "pipScale") || 12) * s;
     let circleOffsetMult =
-      game.settings.get(SMARTTARGET_MODULE_NAME, "pipOffset") || 16;
+      (game.settings.get(SMARTTARGET_MODULE_NAME, "pipOffset") || 16) * s;
     let insidePip = game.settings.get(SMARTTARGET_MODULE_NAME, "insidePips")
       ? circleR
       : 0;
@@ -165,9 +166,11 @@ class SmartTarget {
    */
   static buildCharacterPortrait(u, i, target, token, totalOffset) {
     let color = Color.from(u.color);
-    let circleR = game.settings.get(SMARTTARGET_MODULE_NAME, "pipScale") || 12;
+    const s = canvas.dimensions.uiScale;
+    let circleR =
+      (game.settings.get(SMARTTARGET_MODULE_NAME, "pipScale") || 12) * s;
     let circleOffsetMult =
-      game.settings.get(SMARTTARGET_MODULE_NAME, "pipOffset") || 16;
+      (game.settings.get(SMARTTARGET_MODULE_NAME, "pipOffset") || 16) * s;
     let scaleMulti =
       game.settings.get(SMARTTARGET_MODULE_NAME, "pipImgScale") || 1;
     let insidePip = game.settings.get(SMARTTARGET_MODULE_NAME, "insidePips")
@@ -204,30 +207,31 @@ class SmartTarget {
     if (!texture.baseTexture.valid) texture.once("update", redraw);
     let newTexW = scaleMulti * (2 * circleR);
     let newTexH = scaleMulti * (2 * circleR);
-    let borderThic = game.settings.get(SMARTTARGET_MODULE_NAME, "borderThicc");
+    let borderThic =
+      game.settings.get(SMARTTARGET_MODULE_NAME, "borderThicc") * s;
     let portraitCenterOffset =
-      scaleMulti >= 1 ? (16 + circleR / 12) * Math.log2(scaleMulti) : 0;
+      scaleMulti >= 1 ? (16 * s + circleR / 12) * Math.log2(scaleMulti) : 0;
     portraitCenterOffset +=
-      game.settings.get(SMARTTARGET_MODULE_NAME, "pipOffsetManualY") || 0;
+      (game.settings.get(SMARTTARGET_MODULE_NAME, "pipOffsetManualY") || 0) * s;
     let portraitXoffset =
-      game.settings.get(SMARTTARGET_MODULE_NAME, "pipOffsetManualX") || 0;
+      (game.settings.get(SMARTTARGET_MODULE_NAME, "pipOffsetManualX") || 0) * s;
     let matrix = new PIXI.Matrix(
-      (scaleMulti * (2 * circleR + 2)) / texture.width,
+      (scaleMulti * (2 * circleR + 2 * s)) / texture.width,
       0,
       0,
-      (scaleMulti * (2 * circleR + 2)) / texture.height,
+      (scaleMulti * (2 * circleR + 2 * s)) / texture.height,
       newTexW / 2 +
-        4 +
+        4 * s +
         i * circleOffsetMult +
         portraitXoffset +
         insidePip +
         totalOffset.x,
       newTexH / 2 + portraitCenterOffset + insidePip + totalOffset.y
     );
-    token.target
+    target
       .beginFill(color)
       .drawCircle(
-        2 + i * circleOffsetMult + insidePip + totalOffset.x,
+        2 * s + i * circleOffsetMult + insidePip + totalOffset.x,
         0 + insidePip + totalOffset.y,
         circleR
       )
@@ -238,14 +242,14 @@ class SmartTarget {
       })
       .lineStyle(borderThic, 0x0000000)
       .drawCircle(
-        2 + i * circleOffsetMult + insidePip + totalOffset.x,
+        2 * s + i * circleOffsetMult + insidePip + totalOffset.x,
         0 + insidePip + totalOffset.y,
         circleR
       )
       .endFill()
       .lineStyle(borderThic / 2, color)
       .drawCircle(
-        2 + i * circleOffsetMult + insidePip + totalOffset.x,
+        2 * s + i * circleOffsetMult + insidePip + totalOffset.x,
         0 + insidePip + totalOffset.y,
         circleR
       );
@@ -255,8 +259,8 @@ class SmartTarget {
     const usePips = game.settings.get(SMARTTARGET_MODULE_NAME, "portraitPips");
     if (!usePips) return wrapped(...args);
 
-    if (!this.targeted.size) return;
     this.targetPips.clear();
+    if (!this.targeted.size) return;
     const [others, user] = Array.from(this.targeted).partition(
       (u) => u === game.user
     );
@@ -294,8 +298,9 @@ class SmartTarget {
       crossairColor = Color.from(game.user["color"]);
     }
 
-    let p = 4;
-    let aw = 12;
+    const s = canvas.dimensions.uiScale;
+    let p = 4 * s;
+    let aw = 12 * s;
     let h = this.h;
     let hh = h / 2;
     let w = this.w;
