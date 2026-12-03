@@ -276,7 +276,8 @@ class SmartTarget {
       SMARTTARGET_MODULE_NAME,
       "target-indicator"
     );
-    if (selectedIndicator == "0") return wrapped(...args);
+    SmartTargetImage.hide(this);
+    if (selectedIndicator == "0" || (selectedIndicator == "6" && !SmartTargetImage.available())) return wrapped(...args);
     this.targetArrows.clear();
     const isSecret =
       this.document.disposition === CONST.TOKEN_DISPOSITIONS.SECRET &&
@@ -326,6 +327,9 @@ class SmartTarget {
         break;
       case "5":
         drawBetterTarget(this, crossairColor, p, aw, h, hh, w, hw, ah);
+        break;
+      case "6":
+        SmartTargetImage.show(this);
         break;
       default:
         drawDefault(this, crossairColor, p, aw, h, hh, w, hw, ah);

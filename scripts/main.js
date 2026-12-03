@@ -206,8 +206,12 @@ Hooks.on("init", () => {
       3: game.i18n.localize("smarttarget.settings.target-indicator-choices-3"),
       4: game.i18n.localize("smarttarget.settings.target-indicator-choices-4"),
       5: game.i18n.localize("smarttarget.settings.target-indicator-choices-5"),
+      6: game.i18n.localize("smarttarget.settings.target-indicator-choices-6"),
     },
+    onChange: () => SmartTargetImage.refresh(),
   });
+
+  SmartTargetImage.registerSettings();
 
   game.settings.register(SMARTTARGET_MODULE_NAME, "use-player-color", {
     name: game.i18n.localize("smarttarget.settings.use-player-color.name"),

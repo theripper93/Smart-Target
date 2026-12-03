@@ -59,6 +59,12 @@
     "smarttarget.settings.target-indicator-choices-3" : "BullsEye 1",
     "smarttarget.settings.target-indicator-choices-4" : "BullsEye 2",
     "smarttarget.settings.target-indicator-choices-5" : "Better Target",
+    "smarttarget.settings.target-indicator-choices-6" : "Custom Image",
+
+    "smarttarget.settings.target-image.name" : "Custom target indicator image",
+    "smarttarget.settings.target-image.hint" : "Image or video shown on targeted tokens by users who select the Custom Image target indicator. If empty, the default Foundry indicator is used",
+    "smarttarget.settings.target-image-scale.name" : "Custom target indicator image scale",
+    "smarttarget.settings.target-image-scale.hint" : "Size of the custom target indicator image relative to the token (1 fits the token's bounds)",
 
     "smarttarget.settings.use-player-color.name" : "Use player color for target indicator",
     "smarttarget.settings.use-player-color.hint" : "Use player color for target indicator",

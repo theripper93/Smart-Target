@@ -19,7 +19,8 @@
   "scripts": [
     "scripts/main.js",
     "scripts/smartTarget.js",
-    "scripts/helpers.js"
+    "scripts/helpers.js",
+    "scripts/targetImage.js"
   ],
   "url": "https://github.com/theripper93/Smart-Target",
   "manifest": "https://github.com/theripper93/Smart-Target/releases/latest/download/module.json",
