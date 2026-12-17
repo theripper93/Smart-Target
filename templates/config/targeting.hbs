@@ -1,0 +1,15 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="targeting">
+    {{formGroup fields.targeting.fields.mode value=state.targeting.mode localize=true}}
+    {{formGroup fields.targeting.fields.release value=state.targeting.release localize=true}}
+    {{#if isGM}}
+    {{formGroup fields.regionTargeting value=state.regionTargeting localize=true}}
+    {{/if}}
+    <div class="form-group">
+        <label>{{localize "smarttarget.config.controls.label"}}</label>
+        <div class="form-fields">
+            <button type="button" data-action="controls">
+                <i class="fa-solid fa-keyboard" inert></i> {{localize "smarttarget.config.controls.button"}}
+            </button>
+        </div>
+    </div>
+</section>

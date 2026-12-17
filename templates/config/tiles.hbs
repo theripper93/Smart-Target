@@ -1,0 +1,9 @@
+<div class="smarttarget-tiles">
+    {{#each tiles}}
+    <label class="smarttarget-tile">
+        <input type="radio" name="{{../name}}" value="{{id}}" {{checked active}}>
+        <img data-thumb="{{../thumb}}.{{id}}" alt="">
+        <span>{{localize label}}</span>
+    </label>
+    {{/each}}
+</div>

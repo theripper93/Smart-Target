@@ -1,0 +1,158 @@
+#smarttarget-config {
+    .window-content.standard-form {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 270px;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        column-gap: 1rem;
+        max-height: 80vh;
+
+        > .tabs {
+            grid-column: 1;
+            grid-row: 1;
+        }
+
+        > .tab {
+            grid-column: 1;
+            grid-row: 2;
+            overflow-y: auto;
+            display: none;
+            flex-direction: column;
+            gap: 0.5rem;
+            padding-right: 0.25rem;
+
+            &.active {
+                display: flex;
+            }
+        }
+
+        > .smarttarget-preview {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+            align-self: start;
+        }
+
+        > .form-footer {
+            grid-column: 1 / -1;
+            grid-row: 3;
+            margin-top: 0.5rem;
+        }
+    }
+
+    [hidden] {
+        display: none !important;
+    }
+}
+
+.smarttarget-preview canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+}
+
+.smarttarget-tiles {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+    gap: 0.375rem;
+
+    .smarttarget-tile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.25rem;
+        border: 1px solid var(--color-border);
+        border-radius: 4px;
+        cursor: pointer;
+        text-align: center;
+        line-height: 1.1;
+
+        &:has(input:checked) {
+            border-color: var(--color-border-highlight);
+            box-shadow: 0 0 4px var(--color-border-highlight);
+        }
+
+        input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        img {
+            width: 100%;
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 2px;
+        }
+    }
+}
+
+.smarttarget-portraits {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+
+    button {
+        flex: 0 0 auto;
+        width: 36px;
+        height: 36px;
+        padding: 2px;
+
+        img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border: none;
+            border-radius: 2px;
+        }
+    }
+}
+
+.smarttarget-framing {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+
+    .viewport {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        margin: 0 auto;
+        overflow: hidden;
+        background: repeating-conic-gradient(#3a3a3a 0 25%, #2e2e2e 0 50%) 0 0 / 16px 16px;
+        border-radius: 4px;
+        cursor: grab;
+        touch-action: none;
+
+        &:active {
+            cursor: grabbing;
+        }
+
+        .subject {
+            position: absolute;
+            max-width: none;
+            border: none;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .mask {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+
+            .shade {
+                fill: rgb(0 0 0 / 70%);
+            }
+
+            .outline {
+                fill: none;
+                stroke: #fff;
+                stroke-width: 1.5px;
+                vector-effect: non-scaling-stroke;
+            }
+        }
+    }
+}

@@ -1,0 +1,19 @@
+<div class="smarttarget-framing">
+    <div class="viewport">
+        {{#if isVideo}}
+        <video class="subject" src="{{src}}" autoplay muted loop playsinline disablepictureinpicture></video>
+        {{else}}
+        <img class="subject" src="{{src}}" alt="" draggable="false">
+        {{/if}}
+        <svg class="mask" viewBox="{{viewBox}}" aria-hidden="true">
+            <path class="shade" d="{{mask}}" fill-rule="evenodd"></path>
+            <path class="outline" d="{{outline}}"></path>
+        </svg>
+    </div>
+    <div class="form-group">
+        <label>{{localize "smarttarget.config.framing.zoom"}}</label>
+        <div class="form-fields">
+            <range-picker name="zoom" min="1" max="6" step="0.05" value="1"></range-picker>
+        </div>
+    </div>
+</div>

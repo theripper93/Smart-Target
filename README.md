@@ -9,8 +9,10 @@
 
 1. Target with Alt+Click
 2. For players, target by just left clicking a non-owned token (Alt+Click to target owned token)
-3. Target all tokens in a template by Alt+Clicking the template (shift modifier and standard\sticky behaviour apply)
-4. Show portraits instead of colored pips to indicate targets, positioning\offset and size of the icons can be configured in the module settings
-5. Customize color\shape of the targeting reticule
+3. Target all tokens in a region by Alt+Clicking the region (shift modifier and standard\sticky behaviour apply)
+4. Target pips in Color, Portrait or Initials style, in four shapes, with configurable position, placement, size and spacing. Portraits show the token the user controlled when targeting and are framed automatically, with a per-image framing editor for the rare miss
+5. Choose the targeting reticle style, color and scale, or use a custom image or video
+
+Everything is configured from a single **Configure Smart Target** window with a live preview.
 
 <img src="./wiki/smartTarget.jpg" width="300" height="300"><img src="./wiki/targetoptions.jpg" height="300">

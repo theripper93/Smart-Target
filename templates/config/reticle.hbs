@@ -1,0 +1,24 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="reticle">
+    <div class="form-group stacked">
+        <label>{{localize fields.reticle.fields.style.label}}</label>
+        {{> "modules/smarttarget/templates/config/tiles.hbs" tiles=reticleStyles name="smarttarget.reticle.style" thumb="reticle.style"}}
+    </div>
+    {{#if isGM}}
+    <div class="form-group" data-show="reticle.style:image">
+        <label>{{localize fields.reticleImage.label}}</label>
+        <div class="form-fields">
+            <file-picker name="smarttarget.reticleImage" type="imagevideo" value="{{state.reticleImage}}"></file-picker>
+        </div>
+        <p class="hint">{{localize fields.reticleImage.hint}}</p>
+    </div>
+    {{/if}}
+    <div data-show="reticle.style:!image">
+        {{formGroup fields.reticle.fields.colorMode value=state.reticle.colorMode localize=true}}
+        <div data-show="reticle.colorMode:custom">
+            {{formGroup fields.reticle.fields.color value=state.reticle.color localize=true}}
+        </div>
+        {{formGroup fields.reticle.fields.thickness value=state.reticle.thickness localize=true}}
+    </div>
+    {{formGroup fields.reticle.fields.scale value=state.reticle.scale localize=true}}
+    {{formGroup fields.reticle.fields.animate value=state.reticle.animate localize=true}}
+</section>

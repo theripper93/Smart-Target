@@ -3,10 +3,11 @@ import json
 import zipfile
 
 # Define selected folders
-selected_folders = ['scripts', 'styles', 'assets', 'templates', 'languages', 'packs', 'storage']
+selected_folders = ['styles', 'assets', 'templates', 'lang', 'packs', 'storage']
+selected_files = ['module.json', 'index.js', 'index.js.map', 'LICENSE']
 
 def read_module_json():
-    with open(file, 'r', encoding='utf-8') as file:
+    with open('module.json', 'r', encoding='utf-8') as file:
         data = json.load(file)
         module_id = data['id']
         module_version = data['version']
@@ -29,7 +30,11 @@ def add_folder_to_zip(zip_file, folder):
 def create_zip(module_id, module_version, folders):
     zip_filename = f'dist/{module_id}-{module_version}.zip'
     with zipfile.ZipFile(zip_filename, 'w', zipfile.ZIP_DEFLATED) as zip_file:
-        zip_file.write('module.json')
+        for file_to_zip in selected_files:
+            if os.path.exists(file_to_zip):
+                zip_file.write(file_to_zip)
+            else:
+                print(f"Warning: {file_to_zip} is missing. Skipping.")
 
         for folder in folders:
             add_folder_to_zip(zip_file, folder)

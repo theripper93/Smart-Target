@@ -16,18 +16,15 @@
       "path": "lang/en.json"
     }
   ],
-  "scripts": [
-    "scripts/main.js",
-    "scripts/smartTarget.js",
-    "scripts/helpers.js",
-    "scripts/targetImage.js"
+  "esmodules": [
+    "index.js"
+  ],
+  "styles": [
+    "styles/module.css"
   ],
   "url": "https://github.com/theripper93/Smart-Target",
   "manifest": "https://github.com/theripper93/Smart-Target/releases/latest/download/module.json",
   "download": "https://github.com/theripper93/Smart-Target/releases/latest/download/module.zip",
-  "readme": "https://raw.githubusercontent.com/theripper93/Smart-Target/main/README.md",
-  "changelog": "https://raw.githubusercontent.com/theripper93/Smart-Target/master/changelog.md",
-  "bugs": "https://github.com/theripper93/Smart-Target/issues",
   "id": "smarttarget",
   "relationships": {
     "requires": [
